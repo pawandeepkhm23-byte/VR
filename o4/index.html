@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Virtual Experience Study</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f5f5f5;margin:0;padding:30px}
+.container{max-width:800px;margin:auto;background:#fff;padding:35px;border-radius:10px;box-shadow:0 0 10px rgba(0,0,0,.1)}
+h1{text-align:center} h2{margin-top:25px} p{line-height:1.6}
+label{display:block;margin-top:15px;margin-bottom:5px}
+input,select,textarea{padding:10px;font-size:16px;width:100%;box-sizing:border-box;font-family:inherit}
+textarea{min-height:120px;resize:vertical}
+.consent-box{background:#f0f0f0;padding:20px;margin:20px 0}
+.radio-option{display:block;margin:8px 0}
+.radio-option input,.consent-box input{width:auto}
+button{margin-top:25px;margin-right:10px;padding:12px 25px;font-size:16px;cursor:pointer}
+.error{color:red;display:none;margin-top:10px}
+.page{display:none} .page.active{display:block}
+.question{margin-top:30px;padding:20px;background:#f8f8f8;border-radius:8px}
+.scale{display:flex;justify-content:space-between;margin-top:15px;gap:4px}
+.scale-option{text-align:center;flex:1;font-size:14px}
+.scale-option input{width:auto}
+.scale-option .note{margin:4px 0 0;font-size:12px;line-height:1.3}
+.yesno-options{display:flex;gap:30px;margin-top:10px}
+.yesno-options label{display:flex;align-items:center;gap:6px;margin:0}
+.yesno-options input{width:auto}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- 1. CONSENT -->
+<div id="consentPage" class="page active">
+  <h1>Research Study</h1>
+  <h2>Information about the Study</h2>
+  <p>You are invited to participate in a research study examining consumer responses to virtual experiences.
+    Your participation will involve a few demographic details about yourself, followed by exposure to a virtual experience
+    and post-experience responses, with your consent. Your experience session may be recorded for evidential purposes.</p>
+  <p>Your participation is voluntary. You may stop participating at any time.</p>
+  <p>Principal Investigator: Pawandeep Kaur</p>
+  <p>Supervisor: Dr Gyan Prakash</p>
+  <p>Department of Humanities and Management, Dr B. R. Ambedkar National Institute of Technology, Jalandhar</p>
+  <div class="consent-box">
+    <h3>Consent</h3>
+    <label><input type="checkbox" id="consent"> I have read the information above and voluntarily agree to participate in this study.</label>
+  </div>
+  <p class="error" id="consentError">Please provide your consent before continuing.</p>
+  <button type="button" onclick="goToParticipantInfo()">Continue</button>
+</div>
+
+<!-- 2. PARTICIPANT INFO -->
+<div id="participantInfoPage" class="page">
+  <h1>Participant Information</h1>
+  <p>Please enter participant information below.</p>
+  <label for="participantID">Participant ID</label>
+  <input type="text" id="participantID" placeholder="Enter numeric Participant ID">
+  <label for="email">Email</label>
+  <input type="email" id="email" placeholder="Enter your email">
+  <p class="error" id="participantInfoError">Please enter a valid numeric Participant ID and email.</p>
+  <button type="button" onclick="saveParticipantInfo()">Continue</button>
+</div>
+
+<!-- 3. DEMOGRAPHICS -->
+<div id="demographicPage" class="page">
+  <h1>About You</h1>
+  <p>Please provide the following information.</p>
+  <label for="age">Age</label>
+  <input type="number" id="age" min="18" max="100" placeholder="Enter your age">
+  <label>Gender</label>
+  <div class="radio-option"><input type="radio" name="gender" value="Male"> Male</div>
+  <div class="radio-option"><input type="radio" name="gender" value="Female"> Female</div>
+  <div class="radio-option"><input type="radio" name="gender" value="Other"> Other</div>
+  <div class="radio-option"><input type="radio" name="gender" value="Prefer not to say"> Prefer not to say</div>
+  <label>Education</label>
+  <div class="radio-option"><input type="radio" name="Education" value="High School"> High School</div>
+  <div class="radio-option"><input type="radio" name="Education" value="Bachelor"> Bachelor</div>
+  <div class="radio-option"><input type="radio" name="Education" value="Master"> Master</div>
+  <div class="radio-option"><input type="radio" name="Education" value="PhD"> PhD</div>
+ <label>Occupation</label>
+<div class="radio-option"><input type="radio" name="Occupation" value="Student"> Student</div>
+<div class="radio-option"><input type="radio" name="Occupation" value="Self-employed"> Self-employed</div>
+<div class="radio-option"><input type="radio" name="Occupation" value="Salaried person"> Salaried person</div>
+<div class="radio-option"><input type="radio" name="Occupation" value="Looking for a job"> Looking for a job</div>
+  <label for="MonthlyIncome">Monthly Family Income</label>
+  <select id="MonthlyIncome">
+    <option value="">Select an option</option>
+    <option value="Below 30000">Below 30000</option>
+    <option value="30000-60000">30000-60000</option>
+    <option value="60000-150000">60000-150000</option>
+    <option value="Above 150000">Above 150000</option>
+  </select>
+  <p class="error" id="demographicError">Please complete all required fields.</p>
+  <button type="button" onclick="saveDemographics()">Continue</button>
+</div>
+
+<!-- EXPERIENCE 1: VR DESTINATION (instructions) -->
+<div id="experience1Page" class="page">
+  <h1>Virtual Experience: Destination</h1>
+  <h2>Instructions</h2>
+  <p>This experience involves exploring a virtual destination. Click the button below to open the experience in a new tab. After exploring, return to this tab to continue the study.</p>
+  <div class="consent-box"><p><strong>Do not close this study tab.</strong></p></div>
+  <button type="button" onclick="startExperience1()">Start Experience</button>
+  <p id="exp1Message" style="display:none;margin-top:20px;">After exploring the virtual destination, return to this tab and click "I have completed the virtual destination experience".</p>
+  <button type="button" id="exp1Done" onclick="nextPage('experience1Page')" style="display:none;">I have completed the virtual destination experience</button>
+</div>
+
+<!-- EXPERIENCE 1 RESPONSES -->
+<div id="experience1ResponsePage" class="page">
+  <h1>Your Destination Experience</h1>
+  <div id="e1Container"></div>
+  <p class="error" id="experience1Error">Please answer all questions.</p>
+  <button type="button" class="nextBtn" data-page="experience1ResponsePage" onclick="saveResponses('experience1ResponsePage','e1Container','E1','experience1Error')">Continue</button>
+</div>
+
+<!-- PRODUCT RECALL -->
+<div id="productPage" class="page">
+  <h1>Your Product Purchase</h1>
+  <div id="pContainer"></div>
+  <p class="error" id="productError">Please answer all questions.</p>
+  <button type="button" class="nextBtn" data-page="productPage" onclick="saveResponses('productPage','pContainer','P','productError')">Continue</button>
+</div>
+
+<!-- THANK YOU -->
+<div id="thankYouPage" class="page">
+  <h1>Thank You</h1>
+  <p style="text-align:center">Your response has been recorded. You may now close this tab.</p>
+</div>
+
+</div>
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw5M_EimgwhZo4NnItF5VBcPJLey1VVDCRaWTENiVRHgtHc5CnMg2uApUmS6moEiPBGzg/exec";
+const LINKS = { destination: "https://www.google.com" };  // TODO: replace with VR destination link
+
+/* A = odd ID: VR destination first, product recall second; B = even ID: reverse */
+const FLOW = {
+  A: ["experience1Page","experience1ResponsePage","productPage"],
+  B: ["productPage","experience1Page","experience1ResponsePage"]
+};
+
+const E1_FIELDS = ["Words","pastexp","famil","Happy","Contrib","Talk1","Talk2","Talk3","Talk4","Talk5"];
+const P_FIELDS  = ["Name","Words","Happy","Contrib","Talk1","Talk2","Talk3","Talk4","Talk5"];
+const TEXT_FIELDS = ["E1_Words","P_Name","P_Words"];
+const RADIOS = ["gender","Education", "Occupation"];
+
+let participantData = {
+  participantID:null, email:null, age:null, gender:null, Education:null, Occupation:null, MonthlyIncome:null,
+  Condition:null, consent:false, isComplete:false, lastUpdated:new Date().toISOString()
+};
+E1_FIELDS.forEach(f => { const k="E1_"+f; participantData[k]=null; if(!TEXT_FIELDS.includes(k)) RADIOS.push(k); });
+P_FIELDS.forEach(f => { const k="P_"+f; participantData[k]=null; if(!TEXT_FIELDS.includes(k)) RADIOS.push(k); });
+let currentActivePage = "consentPage";
+
+/* Safe localStorage */
+function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+function lsSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+function lsDel(k){ try { localStorage.removeItem(k); } catch(e){} }
+
+/* Question builders */
+function likert(name, text, left, right, n = 7) {
+  let opts = "";
+  for (let i = 1; i <= n; i++) {
+    const note = i === 1 ? left : (i === n ? right : "");
+    opts += `<div class="scale-option"><input type="radio" name="${name}" value="${i}"><br>${i}` + (note ? `<p class="note">${note}</p>` : "") + `</div>`;
+  }
+  return `<div class="question"><p><strong>${text}</strong></p><div class="scale">${opts}</div></div>`;
+}
+function yesno(name, text) {
+  return `<div class="question"><p><strong>${text}</strong></p>
+    <div class="yesno-options">
+      <label><input type="radio" name="${name}" value="1"> Yes</label>
+      <label><input type="radio" name="${name}" value="0"> No</label>
+    </div></div>`;
+}
+function textbox(id, text, placeholder) {
+  return `<div class="question"><p><strong>${text}</strong></p>
+    <textarea id="${id}" placeholder="${placeholder || "Type your response here..."}"></textarea></div>`;
+}
+function talkItems(prefix, x) {
+  const talk = [
+    `I want to talk to others about ${x}.`,
+    `${x.charAt(0).toUpperCase()+x.slice(1)} is a good topic to talk about.`,
+    `${x.charAt(0).toUpperCase()+x.slice(1)} makes for a good conversation.`,
+    `I desire to talk to people about ${x}.`,
+    `I feel excited about telling others about ${x}.`
+  ];
+  return talk.map((t,i) => likert(prefix+"_Talk"+(i+1), t, "Strongly disagree", "Strongly agree")).join("");
+}
+
+function renderQuestions() {
+  const v = "that virtual destination experience";
+  document.getElementById("e1Container").innerHTML =
+    textbox("E1_Words", "Write a few words about the VR experience.") +
+    yesno("E1_pastexp", "Have you been to a destination similar to the one you just explored virtually in the past six months?") +
+    likert("E1_famil", "How familiar are you with the virtual experience?", "Not at all", "Very much") +
+    likert("E1_Happy", `When you think about ${v}, how happy does it make you?`, "Not at all", "Very much") +
+    likert("E1_Contrib", `How much does ${v} contribute to your happiness in life?`, "Not at all", "Very much") +
+    talkItems("E1", v);
+
+  const p = "that product";
+  document.getElementById("pContainer").innerHTML =
+    textbox("P_Name", "Recall and write down a tangible product worth at least Rs 5000 that you purchased in the last six months.", "Type the product here...") +
+    textbox("P_Words", "Write a few words about that product you recalled above.") +
+    likert("P_Happy", `When you think about ${p}, how happy does it make you?`, "Not at all", "Very much") +
+    likert("P_Contrib", `How much does ${p} contribute to your happiness in life?`, "Not at all", "Very much") +
+    talkItems("P", p);
+}
+
+/* Helpers */
+function checkedValue(name) {
+  const el = document.querySelector(`input[name="${name}"]:checked`);
+  return el ? el.value : null;
+}
+function collectAnswers(names) {
+  const vals = {};
+  for (const n of names) { const v = checkedValue(n); if (v === null) return false; vals[n] = v; }
+  Object.assign(participantData, vals);
+  return true;
+}
+function radioNamesIn(containerId) {
+  return [...new Set([...document.querySelectorAll(`#${containerId} input[type=radio]`)].map(r => r.name))];
+}
+function textIdsIn(containerId) {
+  return [...document.querySelectorAll(`#${containerId} textarea`)].map(t => t.id);
+}
+function showError(id, show) { document.getElementById(id).style.display = show ? "block" : "none"; }
+
+/* Make the last page of the flow say "Submit Study" */
+function updateButtonLabels() {
+  const f = FLOW[participantData.Condition];
+  if (!f) return;
+  const last = f[f.length - 1];
+  document.querySelectorAll(".nextBtn").forEach(b => {
+    b.innerText = (b.dataset.page === last) ? "Submit Study" : "Continue";
+  });
+}
+
+/* Saving / syncing */
+function saveProgress(syncToSheet = true) {
+  participantData.lastUpdated = new Date().toISOString();
+  lsSet("vr_study_data3", JSON.stringify({ data: participantData, activePage: currentActivePage }));
+  if (syncToSheet && participantData.participantID) sendPartialDataToSheet(participantData);
+}
+function bindLiveAutoSave() {
+  document.addEventListener("change", (e) => {
+    const t = e.target; if (!t) return;
+    if (t.id === "consent") participantData.consent = t.checked;
+    else if (t.name) participantData[t.name] = t.value;
+    else if (t.id) participantData[t.id] = t.value;
+    saveProgress(false);
+  });
+  document.addEventListener("input", (e) => {
+    const t = e.target;
+    if (t && t.id && (["text","number","email"].includes(t.type) || t.tagName === "TEXTAREA")) {
+      participantData[t.id] = t.value; saveProgress(false);
+    }
+  });
+}
+function sendPartialDataToSheet(data) {
+  fetch(SCRIPT_URL, { method:"POST", mode:"no-cors", headers:{ "Content-Type":"text/plain" }, body: JSON.stringify(data) })
+    .catch(err => console.log("Background sync error (retry later):", err));
+}
+function switchPage(fromId, toId) {
+  document.getElementById(fromId).classList.remove("active");
+  document.getElementById(toId).classList.add("active");
+  currentActivePage = toId;
+  window.scrollTo(0, 0);
+  saveProgress(true);
+}
+function nextPage(fromId) {
+  const f = FLOW[participantData.Condition];
+  const i = f.indexOf(fromId);
+  if (i === f.length - 1) submitStudy();
+  else switchPage(fromId, f[i + 1]);
+}
+
+/* Page handlers */
+function goToParticipantInfo() {
+  if (!document.getElementById("consent").checked) { showError("consentError", true); return; }
+  showError("consentError", false);
+  participantData.consent = true;
+  switchPage("consentPage", "participantInfoPage");
+}
+function saveParticipantInfo() {
+  const id = document.getElementById("participantID").value.trim();
+  const email = document.getElementById("email").value.trim();
+  if (!/^\d+$/.test(id) || !email || !document.getElementById("email").checkValidity()) { showError("participantInfoError", true); return; }
+  showError("participantInfoError", false);
+  participantData.participantID = id;
+  participantData.email = email;
+  switchPage("participantInfoPage", "demographicPage");
+}
+function saveDemographics() {
+  const age = document.getElementById("age").value;
+  const gender = checkedValue("gender");
+  const edu = checkedValue("Education");
+  const occ = checkedValue("Occupation");
+  const income = document.getElementById("MonthlyIncome").value;
+  if (!age || !gender || !edu || !occ || !income) { showError("demographicError", true); return; }
+  showError("demographicError", false);
+  Object.assign(participantData, { age, gender, Education: edu, Occupation: occ, MonthlyIncome: income });
+  participantData.Condition = (parseInt(participantData.participantID, 10) % 2 === 1) ? "A" : "B";
+  updateButtonLabels();
+  switchPage("demographicPage", FLOW[participantData.Condition][0]);
+}
+function startExperience1() {
+  window.open(LINKS.destination, "_blank");
+  document.getElementById("exp1Message").style.display = "block";
+  document.getElementById("exp1Done").style.display = "inline-block";
+}
+function saveResponses(pageId, containerId, prefix, errId) {
+  const texts = {};
+  for (const id of textIdsIn(containerId)) {
+    const v = document.getElementById(id).value.trim();
+    if (!v) { showError(errId, true); return; }
+    texts[id] = v;
+  }
+  if (!collectAnswers(radioNamesIn(containerId))) { showError(errId, true); return; }
+  Object.assign(participantData, texts);
+  showError(errId, false);
+  nextPage(pageId);
+}
+function submitStudy() {
+  if (lsGet("submitted_" + participantData.participantID)) { alert("This Participant ID has already submitted responses."); return; }
+  participantData.isComplete = true;
+  const btns = document.querySelectorAll(".nextBtn");
+  btns.forEach(b => { b.disabled = true; b.innerText = "Submitting..."; });
+  sendDataWithRetry(participantData);
+}
+function sendDataWithRetry(payload, maxRetries = 5, delay = 3000) {
+  saveProgress(false);
+  fetch(SCRIPT_URL, { method:"POST", mode:"no-cors", headers:{ "Content-Type":"text/plain" }, body: JSON.stringify(payload) })
+  .then(() => {
+    lsSet("submitted_" + payload.participantID, "true");
+    lsDel("vr_study_data3");
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById("thankYouPage").classList.add("active");
+    window.scrollTo(0, 0);
+  })
+  .catch(() => {
+    if (maxRetries > 0) setTimeout(() => sendDataWithRetry(payload, maxRetries - 1, delay * 1.5), delay);
+    else {
+      document.querySelectorAll(".nextBtn").forEach(b => { b.disabled = false; });
+      updateButtonLabels();
+      alert("Network error. Your responses remain saved on your device. Please try submitting again.");
+    }
+  });
+}
+
+/* Restore after reload */
+function restoreProgress() {
+  const raw = lsGet("vr_study_data3");
+  if (!raw) return;
+  try {
+    const parsed = JSON.parse(raw);
+    if (parsed.data) participantData = { ...participantData, ...parsed.data };
+    if (parsed.activePage && document.getElementById(parsed.activePage)) currentActivePage = parsed.activePage;
+    if (participantData.consent) document.getElementById("consent").checked = true;
+    ["participantID","email","age","MonthlyIncome",...TEXT_FIELDS].forEach(id => {
+      const el = document.getElementById(id);
+      if (el && participantData[id] != null) el.value = participantData[id];
+    });
+    RADIOS.forEach(f => {
+      const v = participantData[f];
+      if (v != null && v !== "") {
+        const r = document.querySelector(`input[name="${f}"][value="${v}"]`);
+        if (r) r.checked = true;
+      }
+    });
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById(currentActivePage).classList.add("active");
+    updateButtonLabels();
+    if (currentActivePage === "experience1Page") {
+      document.getElementById("exp1Message").style.display = "block";
+      document.getElementById("exp1Done").style.display = "inline-block";
+    }
+  } catch (e) { console.log("Could not restore progress:", e); }
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  renderQuestions();
+  restoreProgress();
+  bindLiveAutoSave();
+});
+window.addEventListener("online", () => {
+  const raw = lsGet("vr_study_data3");
+  if (!raw) return;
+  try {
+    const data = JSON.parse(raw).data;
+    if (data.participantID && !lsGet("submitted_" + data.participantID)) sendPartialDataToSheet(data);
+  } catch (e) {}
+});
+</script>
+</body>
+</html>
