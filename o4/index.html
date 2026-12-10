@@ -136,7 +136,7 @@ button{margin-top:25px;margin-right:10px;padding:12px 25px;font-size:16px;cursor
 
 <!-- PRODUCT RECALL -->
 <div id="productPage" class="page">
-  <h1>Your Product Purchase</h1>
+  <h1>Recall Purchase</h1>
   <div id="pContainer"></div>
   <p class="error" id="productError">Please answer all questions.</p>
   <button type="button" class="nextBtn" data-page="productPage" onclick="saveResponses('productPage','pContainer','productError')">Continue</button>
@@ -266,7 +266,7 @@ function renderQuestions() {
     "Have you purchased sunglasses similar to the one you tried on virtually in the past six months?",
     "How familiar are you with the virtual sunglasses experience?");
   document.getElementById("pContainer").innerHTML =
-    textbox("P_Name", "Recall a material purchase (one that you made with an intention of keeping in possession) worth about Rs 5000 in the last one year.", "Type the product here...") +
+    textbox("P_Name", "Recall a material product you purchased within the last year, worth approximately Rs 5,000, that you bought with the intention of keeping it for yourself.", "Type the product here...") +
     textbox("P_Words", "Write a few words about that product you recalled above.") +
     likert("P_Happy", `When you think about ${p}, how happy does it make you?`, "Not at all", "Very much") +
     likert("P_Contrib", `How much does ${p} contribute to your happiness in life?`, "Not at all", "Very much") +
