@@ -78,6 +78,11 @@ button{margin-top:25px;margin-right:10px;padding:12px 25px;font-size:16px;cursor
   <div class="radio-option"><input type="radio" name="Education" value="Bachelor"> Bachelor</div>
   <div class="radio-option"><input type="radio" name="Education" value="Master"> Master</div>
   <div class="radio-option"><input type="radio" name="Education" value="PhD"> PhD</div>
+   <label>Occupation</label>
+<div class="radio-option"><input type="radio" name="Occupation" value="Student"> Student</div>
+<div class="radio-option"><input type="radio" name="Occupation" value="Self-employed"> Self-employed</div>
+<div class="radio-option"><input type="radio" name="Occupation" value="Salaried person"> Salaried person</div>
+<div class="radio-option"><input type="radio" name="Occupation" value="Looking for a job"> Looking for a job</div>
   <label for="MonthlyIncome">Monthly Family Income</label>
   <select id="MonthlyIncome">
     <option value="">Select an option</option>
@@ -194,7 +199,7 @@ const PAST_EXP_TEXT = {
 
 const SUBS = [["Uniq",3],["Social",2],["Self",3],["Aes",3]];
 const E_FIELDS = ["pastexp", "famil", "Words","Happy","Contrib","Talk1","Talk2","Talk3","Talk4","Talk5"];
-const RADIOS = ["gender","Education","Purchase_Choice"];
+const RADIOS = ["gender","Education","Purchase_Choice", "Occupation"];
 let participantData = {
   participantID:null, email:null, age:null, gender:null, Education:null, MonthlyIncome:null, Condition:null,
   Purchase_Choice:null, consent:false, isComplete:false, lastUpdated:new Date().toISOString()
@@ -349,10 +354,11 @@ function saveDemographics() {
   const age = document.getElementById("age").value;
   const gender = checkedValue("gender");
   const edu = checkedValue("Education");
+  const occ = checkedValue("Occupation");
   const income = document.getElementById("MonthlyIncome").value;
   if (!age || !gender || !edu || !income) { showError("demographicError", true); return; }
   showError("demographicError", false);
-  Object.assign(participantData, { age, gender, Education: edu, MonthlyIncome: income });
+  Object.assign(participantData, { age, gender, Education: edu, Occupation: occ, MonthlyIncome: income });
   participantData.Condition = (parseInt(participantData.participantID, 10) % 2 === 1) ? "A" : "B";
   switchPage("demographicPage", FLOW[participantData.Condition][0]);
 }
@@ -420,7 +426,7 @@ function restoreProgress() {
     if (parsed.data) participantData = { ...participantData, ...parsed.data };
     if (parsed.activePage && document.getElementById(parsed.activePage)) currentActivePage = parsed.activePage;
     if (participantData.consent) document.getElementById("consent").checked = true;
-    ["participantID","email","age","MonthlyIncome","E1_Words","E2_Words"].forEach(id => {
+    ["participantID","email","age","MonthlyIncome",...TEXT_FIELDS].forEach(id => {
       const el = document.getElementById(id);
       if (el && participantData[id] != null) el.value = participantData[id];
     });
