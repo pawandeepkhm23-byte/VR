@@ -25,6 +25,9 @@ button{margin-top:25px;margin-right:10px;padding:12px 25px;font-size:16px;cursor
 .yesno-options{display:flex;gap:30px;margin-top:10px}
 .yesno-options label{display:flex;align-items:center;gap:6px;margin:0}
 .yesno-options input{width:auto}
+.option-row{display:flex;align-items:flex-start;gap:8px;margin:10px 0}
+.option-row input{width:auto;margin-top:4px}
+.scenario{background:#eef4ff;border-left:4px solid #4a78c2;padding:15px 20px;margin:20px 0}
 </style>
 </head>
 <body>
@@ -35,7 +38,7 @@ button{margin-top:25px;margin-right:10px;padding:12px 25px;font-size:16px;cursor
   <h1>Research Study</h1>
   <h2>Information about the Study</h2>
   <p>You are invited to participate in a research study examining consumer responses to virtual experiences.
-    Your participation will involve a few demographic details about yourself, followed by exposure to a virtual experience
+    Your participation will involve a few demographic details about yourself, followed by exposure to virtual experiences
     and post-experience responses, with your consent. Your experience session may be recorded for evidential purposes.</p>
   <p>Your participation is voluntary. You may stop participating at any time.</p>
   <p>Principal Investigator: Pawandeep Kaur</p>
@@ -77,11 +80,11 @@ button{margin-top:25px;margin-right:10px;padding:12px 25px;font-size:16px;cursor
   <div class="radio-option"><input type="radio" name="Education" value="Bachelor"> Bachelor</div>
   <div class="radio-option"><input type="radio" name="Education" value="Master"> Master</div>
   <div class="radio-option"><input type="radio" name="Education" value="PhD"> PhD</div>
- <label>Occupation</label>
-<div class="radio-option"><input type="radio" name="Occupation" value="Student"> Student</div>
-<div class="radio-option"><input type="radio" name="Occupation" value="Self-employed"> Self-employed</div>
-<div class="radio-option"><input type="radio" name="Occupation" value="Salaried person"> Salaried person</div>
-<div class="radio-option"><input type="radio" name="Occupation" value="Looking for a job"> Looking for a job</div>
+  <label>Occupation</label>
+  <div class="radio-option"><input type="radio" name="Occupation" value="Student"> Student</div>
+  <div class="radio-option"><input type="radio" name="Occupation" value="Self-employed"> Self-employed</div>
+  <div class="radio-option"><input type="radio" name="Occupation" value="Salaried person"> Salaried person</div>
+  <div class="radio-option"><input type="radio" name="Occupation" value="Looking for a job"> Looking for a job</div>
   <label for="MonthlyIncome">Monthly Family Income</label>
   <select id="MonthlyIncome">
     <option value="">Select an option</option>
@@ -94,7 +97,7 @@ button{margin-top:25px;margin-right:10px;padding:12px 25px;font-size:16px;cursor
   <button type="button" onclick="saveDemographics()">Continue</button>
 </div>
 
-<!-- EXPERIENCE 1: VR DESTINATION (instructions) -->
+<!-- EXPERIENCE 1: VR DESTINATION -->
 <div id="experience1Page" class="page">
   <h1>Virtual Experience: Destination</h1>
   <h2>Instructions</h2>
@@ -105,12 +108,30 @@ button{margin-top:25px;margin-right:10px;padding:12px 25px;font-size:16px;cursor
   <button type="button" id="exp1Done" onclick="nextPage('experience1Page')" style="display:none;">I have completed the virtual destination experience</button>
 </div>
 
-<!-- EXPERIENCE 1 RESPONSES -->
 <div id="experience1ResponsePage" class="page">
   <h1>Your Destination Experience</h1>
   <div id="e1Container"></div>
   <p class="error" id="experience1Error">Please answer all questions.</p>
-  <button type="button" class="nextBtn" data-page="experience1ResponsePage" onclick="saveResponses('experience1ResponsePage','e1Container','E1','experience1Error')">Continue</button>
+  <button type="button" class="nextBtn" data-page="experience1ResponsePage" onclick="saveResponses('experience1ResponsePage','e1Container','experience1Error')">Continue</button>
+</div>
+
+<!-- EXPERIENCE 2: VR SUNGLASSES -->
+<div id="experience2Page" class="page">
+  <h1>Virtual Experience: Sunglasses</h1>
+  <h2>Instructions</h2>
+  <p>This experience involves trying on sunglasses virtually. Click on <strong>Men's virtual try-on</strong> or <strong>Women's virtual try-on</strong> to open the experience in a new tab. After exploring, return to this tab to continue the study.</p>
+  <div class="consent-box"><p><strong>Do not close this study tab.</strong></p></div>
+  <button type="button" onclick="startExperience2('male')">Men's virtual try-on</button>
+  <button type="button" onclick="startExperience2('female')">Women's virtual try-on</button>
+  <p id="exp2Message" style="display:none;margin-top:20px;">After exploring the virtual sunglasses, return to this tab and click "I have completed the virtual sunglasses experience".</p>
+  <button type="button" id="exp2Done" onclick="nextPage('experience2Page')" style="display:none;">I have completed the virtual sunglasses experience</button>
+</div>
+
+<div id="experience2ResponsePage" class="page">
+  <h1>Your Sunglasses Experience</h1>
+  <div id="e2Container"></div>
+  <p class="error" id="experience2Error">Please answer all questions.</p>
+  <button type="button" class="nextBtn" data-page="experience2ResponsePage" onclick="saveResponses('experience2ResponsePage','e2Container','experience2Error')">Continue</button>
 </div>
 
 <!-- PRODUCT RECALL -->
@@ -118,7 +139,26 @@ button{margin-top:25px;margin-right:10px;padding:12px 25px;font-size:16px;cursor
   <h1>Your Product Purchase</h1>
   <div id="pContainer"></div>
   <p class="error" id="productError">Please answer all questions.</p>
-  <button type="button" class="nextBtn" data-page="productPage" onclick="saveResponses('productPage','pContainer','P','productError')">Continue</button>
+  <button type="button" class="nextBtn" data-page="productPage" onclick="saveResponses('productPage','pContainer','productError')">Continue</button>
+</div>
+
+<!-- SCENARIO (SUBMIT PAGE) -->
+<div id="scenarioPage" class="page">
+  <h1>Scenario</h1>
+  <div class="scenario">
+    <p>Imagine it is the first week of your new college year or work year. Your teacher/Manager has just announced that you will work with a partner on a project for the whole year. There is one other student/colleague in the hallway, and you realise this is your new partner. The two of you look at each other and smile.</p>
+    <p>The other person starts a conversation, most likely to get to know you better. You can tell they want to become friends with you. You feel the same way, so you really want to talk about something that will bring you closer together.</p>
+  </div>
+  <div class="question">
+    <p><strong>Which of your three (virtual destination experience / virtual sunglasses experience / your recalled product purchase) would you be most likely to talk about?</strong></p>
+    <div id="scenarioChoice"></div>
+  </div>
+  <div class="question">
+    <p><strong>Mention the reason for the above selected choice to talk about with the other person.</strong></p>
+    <div id="scenarioReasons"></div>
+  </div>
+  <p class="error" id="scenarioError">Please select a choice and a reason.</p>
+  <button type="button" class="nextBtn" data-page="scenarioPage" onclick="saveScenario()">Submit Study</button>
 </div>
 
 <!-- THANK YOU -->
@@ -131,25 +171,43 @@ button{margin-top:25px;margin-right:10px;padding:12px 25px;font-size:16px;cursor
 
 <script>
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxUGvd2vpmBeU12i2VPnp-mwZE7ZusrHFYTHx5-PkR4oLB7nRmJLj-0R7O9gBUcPnYEnA/exec";
-const LINKS = { destination: "https://www.google.com" };  // TODO: replace with VR destination link
+const LINKS = {
+  destination: "https://www.google.com",   // TODO: replace with VR destination link
+  sunglassesMale: "https://www.titaneyeplus.com/sunglasses/gender/men",
+  sunglassesFemale: "https://www.titaneyeplus.com/sunglasses/gender/women"
+};
+const STORE_KEY = "vr_study_data4";
 
-/* A = odd ID: VR destination first, product recall second; B = even ID: reverse */
+/* A = odd ID: destination first; B = even ID: sunglasses first. Product recall and scenario always last. */
 const FLOW = {
-  A: ["experience1Page","experience1ResponsePage","productPage"],
-  B: ["productPage","experience1Page","experience1ResponsePage"]
+  A: ["experience1Page","experience1ResponsePage","experience2Page","experience2ResponsePage","productPage","scenarioPage"],
+  B: ["experience2Page","experience2ResponsePage","experience1Page","experience1ResponsePage","productPage","scenarioPage"]
 };
 
-const E1_FIELDS = ["Words","pastexp","famil","Happy","Contrib","Talk1","Talk2","Talk3","Talk4","Talk5"];
-const P_FIELDS  = ["Name","Words","Happy","Contrib","Talk1","Talk2","Talk3","Talk4","Talk5"];
-const TEXT_FIELDS = ["E1_Words","P_Name","P_Words"];
-const RADIOS = ["gender","Education", "Occupation"];
+const E_FIELDS = ["Words","pastexp","famil","Happy","Contrib","Talk1","Talk2","Talk3","Talk4","Talk5"];
+const P_FIELDS = ["Name","Words","Happy","Contrib","Talk1","Talk2","Talk3","Talk4","Talk5"];
+const TEXT_FIELDS = ["E1_Words","E2_Words","P_Name","P_Words"];
+const RADIOS = ["gender","Education","Occupation","Scenario_Choice","Scenario_Reason"];
+const REASONS = [
+  "It reveals something personal about me.",
+  "I thought the other person should be more interested in it.",
+  "I thought it would be the best way to connect with the other person.",
+  "I thought it would reflect well on me.",
+  "I thought it would avoid having to say anything about me.",
+  "It was easy to think of something to say about it.",
+  "It is associated with my most recent purchase.",
+  "The choice I made made me the happiest.",
+  "None of the above."
+];
 
 let participantData = {
   participantID:null, email:null, age:null, gender:null, Education:null, Occupation:null, MonthlyIncome:null,
-  Condition:null, consent:false, isComplete:false, lastUpdated:new Date().toISOString()
+  Condition:null, Scenario_Choice:null, Scenario_Reason:null, consent:false, isComplete:false, lastUpdated:new Date().toISOString()
 };
-E1_FIELDS.forEach(f => { const k="E1_"+f; participantData[k]=null; if(!TEXT_FIELDS.includes(k)) RADIOS.push(k); });
-P_FIELDS.forEach(f => { const k="P_"+f; participantData[k]=null; if(!TEXT_FIELDS.includes(k)) RADIOS.push(k); });
+[["E1",E_FIELDS],["E2",E_FIELDS],["P",P_FIELDS]].forEach(([pre,fields]) => fields.forEach(f => {
+  const k = pre+"_"+f; participantData[k] = null;
+  if (!TEXT_FIELDS.includes(k)) RADIOS.push(k);
+}));
 let currentActivePage = "consentPage";
 
 /* Safe localStorage */
@@ -178,33 +236,51 @@ function textbox(id, text, placeholder) {
     <textarea id="${id}" placeholder="${placeholder || "Type your response here..."}"></textarea></div>`;
 }
 function talkItems(prefix, x) {
+  const X = x.charAt(0).toUpperCase() + x.slice(1);
   const talk = [
     `I want to talk to others about ${x}.`,
-    `${x.charAt(0).toUpperCase()+x.slice(1)} is a good topic to talk about.`,
-    `${x.charAt(0).toUpperCase()+x.slice(1)} makes for a good conversation.`,
+    `${X} is a good topic to talk about.`,
+    `${X} makes for a good conversation.`,
     `I desire to talk to people about ${x}.`,
     `I feel excited about telling others about ${x}.`
   ];
   return talk.map((t,i) => likert(prefix+"_Talk"+(i+1), t, "Strongly disagree", "Strongly agree")).join("");
 }
+function experienceQuestions(prefix, v, wordsText, pastText, familText) {
+  return textbox(prefix+"_Words", wordsText) +
+    yesno(prefix+"_pastexp", pastText) +
+    likert(prefix+"_famil", familText, "Not at all", "Very much") +
+    likert(prefix+"_Happy", `When you think about ${v}, how happy does it make you?`, "Not at all", "Very much") +
+    likert(prefix+"_Contrib", `How much does ${v} contribute to your happiness in life?`, "Not at all", "Very much") +
+    talkItems(prefix, v);
+}
 
 function renderQuestions() {
-  const v = "that virtual destination experience";
-  document.getElementById("e1Container").innerHTML =
-    textbox("E1_Words", "Write a few words about the VR experience.") +
-    yesno("E1_pastexp", "Have you been to a destination similar to the one you just explored virtually in the past six months?") +
-    likert("E1_famil", "How familiar are you with the virtual experience?", "Not at all", "Very much") +
-    likert("E1_Happy", `When you think about ${v}, how happy does it make you?`, "Not at all", "Very much") +
-    likert("E1_Contrib", `How much does ${v} contribute to your happiness in life?`, "Not at all", "Very much") +
-    talkItems("E1", v);
-
-  const p = "that product";
+  const v1 = "that virtual destination experience", v2 = "that virtual sunglasses experience", p = "that product";
+  document.getElementById("e1Container").innerHTML = experienceQuestions("E1", v1,
+    "Write a few words about the VR experience.",
+    "Have you been to a destination similar to the one you just explored virtually in the past six months?",
+    "How familiar are you with the virtual experience?");
+  document.getElementById("e2Container").innerHTML = experienceQuestions("E2", v2,
+    "Write a few words about the virtual sunglasses experience.",
+    "Have you purchased sunglasses similar to the one you tried on virtually in the past six months?",
+    "How familiar are you with the virtual sunglasses experience?");
   document.getElementById("pContainer").innerHTML =
     textbox("P_Name", "Recall a material purchase (one that you made with an intention of keeping in possession) worth about Rs 5000 in the last one year.", "Type the product here...") +
     textbox("P_Words", "Write a few words about that product you recalled above.") +
     likert("P_Happy", `When you think about ${p}, how happy does it make you?`, "Not at all", "Very much") +
     likert("P_Contrib", `How much does ${p} contribute to your happiness in life?`, "Not at all", "Very much") +
     talkItems("P", p);
+  document.getElementById("scenarioReasons").innerHTML = REASONS.map(r =>
+    `<label class="option-row"><input type="radio" name="Scenario_Reason" value="${r}"> <span>${r}</span></label>`).join("");
+}
+
+/* Scenario choice options follow the order the participant experienced them */
+function renderScenarioChoice() {
+  const labels = { Destination:"The virtual destination experience", Sunglasses:"The virtual sunglasses experience", Product:"The product purchase I recalled" };
+  const order = participantData.Condition === "B" ? ["Sunglasses","Destination","Product"] : ["Destination","Sunglasses","Product"];
+  document.getElementById("scenarioChoice").innerHTML = order.map(k =>
+    `<div class="radio-option"><label style="margin:0"><input type="radio" name="Scenario_Choice" value="${k}"> ${labels[k]}</label></div>`).join("");
 }
 
 /* Helpers */
@@ -226,7 +302,7 @@ function textIdsIn(containerId) {
 }
 function showError(id, show) { document.getElementById(id).style.display = show ? "block" : "none"; }
 
-/* Make the last page of the flow say "Submit Study" */
+/* Last page of the flow says "Submit Study" */
 function updateButtonLabels() {
   const f = FLOW[participantData.Condition];
   if (!f) return;
@@ -239,7 +315,7 @@ function updateButtonLabels() {
 /* Saving / syncing */
 function saveProgress(syncToSheet = true) {
   participantData.lastUpdated = new Date().toISOString();
-  lsSet("vr_study_data3", JSON.stringify({ data: participantData, activePage: currentActivePage }));
+  lsSet(STORE_KEY, JSON.stringify({ data: participantData, activePage: currentActivePage }));
   if (syncToSheet && participantData.participantID) sendPartialDataToSheet(participantData);
 }
 function bindLiveAutoSave() {
@@ -301,6 +377,7 @@ function saveDemographics() {
   showError("demographicError", false);
   Object.assign(participantData, { age, gender, Education: edu, Occupation: occ, MonthlyIncome: income });
   participantData.Condition = (parseInt(participantData.participantID, 10) % 2 === 1) ? "A" : "B";
+  renderScenarioChoice();
   updateButtonLabels();
   switchPage("demographicPage", FLOW[participantData.Condition][0]);
 }
@@ -309,7 +386,12 @@ function startExperience1() {
   document.getElementById("exp1Message").style.display = "block";
   document.getElementById("exp1Done").style.display = "inline-block";
 }
-function saveResponses(pageId, containerId, prefix, errId) {
+function startExperience2(g) {
+  window.open(g === "male" ? LINKS.sunglassesMale : LINKS.sunglassesFemale, "_blank");
+  document.getElementById("exp2Message").style.display = "block";
+  document.getElementById("exp2Done").style.display = "inline-block";
+}
+function saveResponses(pageId, containerId, errId) {
   const texts = {};
   for (const id of textIdsIn(containerId)) {
     const v = document.getElementById(id).value.trim();
@@ -321,11 +403,19 @@ function saveResponses(pageId, containerId, prefix, errId) {
   showError(errId, false);
   nextPage(pageId);
 }
+function saveScenario() {
+  const choice = checkedValue("Scenario_Choice");
+  const reason = checkedValue("Scenario_Reason");
+  if (!choice || !reason) { showError("scenarioError", true); return; }
+  showError("scenarioError", false);
+  participantData.Scenario_Choice = choice;
+  participantData.Scenario_Reason = reason;
+  nextPage("scenarioPage");
+}
 function submitStudy() {
   if (lsGet("submitted_" + participantData.participantID)) { alert("This Participant ID has already submitted responses."); return; }
   participantData.isComplete = true;
-  const btns = document.querySelectorAll(".nextBtn");
-  btns.forEach(b => { b.disabled = true; b.innerText = "Submitting..."; });
+  document.querySelectorAll(".nextBtn").forEach(b => { b.disabled = true; b.innerText = "Submitting..."; });
   sendDataWithRetry(participantData);
 }
 function sendDataWithRetry(payload, maxRetries = 5, delay = 3000) {
@@ -333,7 +423,7 @@ function sendDataWithRetry(payload, maxRetries = 5, delay = 3000) {
   fetch(SCRIPT_URL, { method:"POST", mode:"no-cors", headers:{ "Content-Type":"text/plain" }, body: JSON.stringify(payload) })
   .then(() => {
     lsSet("submitted_" + payload.participantID, "true");
-    lsDel("vr_study_data3");
+    lsDel(STORE_KEY);
     document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
     document.getElementById("thankYouPage").classList.add("active");
     window.scrollTo(0, 0);
@@ -350,13 +440,14 @@ function sendDataWithRetry(payload, maxRetries = 5, delay = 3000) {
 
 /* Restore after reload */
 function restoreProgress() {
-  const raw = lsGet("vr_study_data3");
+  const raw = lsGet(STORE_KEY);
   if (!raw) return;
   try {
     const parsed = JSON.parse(raw);
     if (parsed.data) participantData = { ...participantData, ...parsed.data };
     if (parsed.activePage && document.getElementById(parsed.activePage)) currentActivePage = parsed.activePage;
     if (participantData.consent) document.getElementById("consent").checked = true;
+    if (participantData.Condition) renderScenarioChoice();
     ["participantID","email","age","MonthlyIncome",...TEXT_FIELDS].forEach(id => {
       const el = document.getElementById(id);
       if (el && participantData[id] != null) el.value = participantData[id];
@@ -371,10 +462,12 @@ function restoreProgress() {
     document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
     document.getElementById(currentActivePage).classList.add("active");
     updateButtonLabels();
-    if (currentActivePage === "experience1Page") {
-      document.getElementById("exp1Message").style.display = "block";
-      document.getElementById("exp1Done").style.display = "inline-block";
-    }
+    [["experience1Page","exp1"],["experience2Page","exp2"]].forEach(([page,pre]) => {
+      if (currentActivePage === page) {
+        document.getElementById(pre+"Message").style.display = "block";
+        document.getElementById(pre+"Done").style.display = "inline-block";
+      }
+    });
   } catch (e) { console.log("Could not restore progress:", e); }
 }
 
@@ -384,7 +477,7 @@ window.addEventListener("DOMContentLoaded", () => {
   bindLiveAutoSave();
 });
 window.addEventListener("online", () => {
-  const raw = lsGet("vr_study_data3");
+  const raw = lsGet(STORE_KEY);
   if (!raw) return;
   try {
     const data = JSON.parse(raw).data;
