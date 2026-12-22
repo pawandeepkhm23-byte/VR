@@ -226,8 +226,8 @@ const MVS_TEXTS = [
 function responseQuestions(prefix, noun, firstQ) {
   let h = yesNo(prefix+"_Q1", firstQ);
   h += likert(prefix+"_Q2", "How familiar were you with the experience?", 7, "Not at all", "Very familiar");
-  h += likert(prefix+"_Q3", "To what extent the virtual experience was about an experiential purchase (a purchase that is made with the intention to acquire a life experience)?", 7, "Not at all", "Very much");
-  h += likert(prefix+"_Q4", "To what extent the virtual experience was about a material purchase (one involving an intention to acquire a material possession)?", 7, "Not at all", "Very much");
+  h += likert(prefix+"_Q3", "To what extent the virtual experience was about an experiential purchase (a purchase that is made with the intention to gain a life experience)?", 7, "Not at all", "Very much");
+  h += likert(prefix+"_Q4", "To what extent the virtual experience was about a material purchase (one involving an intention to gain a material possession)?", 7, "Not at all", "Very much");
   const stems = ["makes my life better.","makes my life satisfying.","makes my life happier.","makes my life more optimistic.",
                  "makes me feel better.","makes me more confident.","makes me more positive about myself.","brings me closer to my ideal self."];
   stems.forEach((s,i) => {
