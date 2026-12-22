@@ -483,8 +483,15 @@ function restoreProgress() {
 
 window.addEventListener("DOMContentLoaded", () => {
   renderQuestions();     // build questions first so restore can tick the radios
-  restoreProgress();
+    restoreProgress();
   bindLiveAutoSave();
+
+  // TESTING ONLY: remove before collecting data
+  const test = new URLSearchParams(location.search).get("page");
+  if (test && document.getElementById(test)) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById(test).classList.add("active");
+  }
 });
 
 window.addEventListener("online", () => {
