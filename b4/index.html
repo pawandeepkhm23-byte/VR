@@ -150,8 +150,12 @@ button{margin-top:25px;padding:12px 25px;font-size:16px;cursor:pointer}
 <!-- 9. SCENARIO 2 -->
 <div id="scenario2Page" class="page">
   <h1>Scenario 2</h1>
-  <p><strong>Imagine you are going to be meeting a new person who might be important in your life (such as a blind date, or maybe you've been assigned to work on a project together),
-  and you can learn just one thing about this person beforehand, either about their material possessions, or about the experiences they've purchased.</strong></p>
+  <p><strong>Imagine you met two strangers.
+<p>Person E explored a tourist place virtually (for example, a hot air balloon). You know all about what they experienced and how they reacted to it.</p>
+<p>Person M tried out a product on a screen (for example, checking how a watch looks on their wrist using a phone camera). You know all about what they experienced and how they reacted to it.
+You know nothing else about them. </p>
+
+</strong></p>
   <div id="s2Container"></div>
   <p class="error" id="scenario2Error">Please answer all the questions</p>
   <button type="button" id="submitBtn" onclick="submitStudy()">Submit Study</button>
@@ -233,7 +237,7 @@ function renderQuestions() {
   document.getElementById("e2Container").innerHTML =
     responseQuestions("E2", "product", "In the past two months have you purchased the product you just explored?");
   document.getElementById("s1Container").innerHTML = slider11("S_Q1",
-    "Now imagine there are two people, strangers to you: You know all about experiencing and reaction to virtual tourism of one (Person E) and know all about the virtual product experience of the other (Person M) but knew nothing else about either person. Which person do you think you would know better? Would you have greater insight into Person M or Person E's true, essential self?",
+    Which person would you feel you know better as they truly are, including their personality and values?
     "Definitely Person M's personality", "Definitely Person E's personality");
   const L = "Definitely their virtual product experience", R = "Definitely their virtual tourism experience";
   document.getElementById("s2Container").innerHTML =
