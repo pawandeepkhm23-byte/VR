@@ -142,6 +142,11 @@ button{margin-top:25px;padding:12px 25px;font-size:16px;cursor:pointer}
   <h3>Few important concepts:</h3>
   <p>Experiential purchase virtual experience: a virtual experience that is associated with the purchase, involving an intention to acquire a life experience -- an event or series of events that you personally encounter or live through.</p>
   <p>Material purchase virtual experience: a virtual experience that is associated with the purchase, involving an intention to acquire a material possession -- a tangible object that you obtain and keep in your possession.</p>
+   <p><strong>Imagine you met two strangers.
+<p>Person E explored a tourist place virtually (for example, a hot air balloon). You know all about what they experienced and how they reacted to it.</p>
+<p>Person M tried out a product on a screen (for example, checking how a watch looks on their wrist using a phone camera). You know all about what they experienced and how they reacted to it.
+You know nothing else about them. </p>
+</strong></p>
   <div id="s1Container"></div>
   <p class="error" id="scenario1Error">Please answer Scenario 1.</p>
   <button type="button" onclick="saveScenario1()">Continue</button>
@@ -150,12 +155,9 @@ button{margin-top:25px;padding:12px 25px;font-size:16px;cursor:pointer}
 <!-- 9. SCENARIO 2 -->
 <div id="scenario2Page" class="page">
   <h1>Scenario 2</h1>
-  <p><strong>Imagine you met two strangers.
-<p>Person E explored a tourist place virtually (for example, a hot air balloon). You know all about what they experienced and how they reacted to it.</p>
-<p>Person M tried out a product on a screen (for example, checking how a watch looks on their wrist using a phone camera). You know all about what they experienced and how they reacted to it.
-You know nothing else about them. </p>
+  <p><strong>Imagine you are going to be meeting a new person who might be important in your life (such as a blind date, or maybe you've been assigned to work on a project together),
+  and you can learn just one thing about this person beforehand, either their virtual destination experience or their virtual experiences of material purchases.</strong></p>
 
-</strong></p>
   <div id="s2Container"></div>
   <p class="error" id="scenario2Error">Please answer all the questions</p>
   <button type="button" id="submitBtn" onclick="submitStudy()">Submit Study</button>
@@ -164,9 +166,7 @@ You know nothing else about them. </p>
 </div>
 
 <script>
-  window.onerror = function (message, source, line) {
-  alert(message + " (line " + line + ")");
-};
+  
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzKros2jLS0Wzq2U1VXeiwTJck2M5LfpCY1ZlSr_P0UHOegt66nIavJBxeIPSasyKuz/exec";
 let currentActivePage = "consentPage";
 
@@ -198,9 +198,12 @@ function likert(name, text, n, left, right) {
   for (let i = 1; i <= n; i++) o.push({ value:i, label:i, note: i===1 ? left : (i===n ? right : "") });
   return scaleQuestion(name, text, o);
 }
-function slider11(name, text, left, right) {
+function slider11(name, text, left, right, middle = "") {
   const o = [];
-  for (let i = 1; i <= 11; i++) o.push({ value:i, label:(i-1)*10, note: i===1 ? left : (i===11 ? right : "") });
+  for (let i = 1; i <= 11; i++) {
+    const note = i === 1 ? left : i === 6 ? middle : i === 11 ? right : "";
+    o.push({ value: i, label: (i - 1) * 10, note });
+  }
   return scaleQuestion(name, text, o);
 }
 function yesNo(name, text) {
@@ -243,7 +246,8 @@ function renderQuestions() {
     "S_Q1",
     "Which person would you feel you know better as they truly are, including their personality and values?",
     "Definitely Person M's personality",
-    "Definitely Person E's personality"
+    "Both Person M and Person E equally",
+    "Definitely Person E's personality",
 );
   const L = "Definitely their virtual product experience", R = "Definitely their virtual tourism experience";
   document.getElementById("s2Container").innerHTML =
@@ -485,13 +489,6 @@ window.addEventListener("DOMContentLoaded", () => {
   renderQuestions();     // build questions first so restore can tick the radios
     restoreProgress();
   bindLiveAutoSave();
-
-  // TESTING ONLY: remove before collecting data
-  const test = new URLSearchParams(location.search).get("page");
-  if (test && document.getElementById(test)) {
-    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
-    document.getElementById(test).classList.add("active");
-  }
 });
 
 window.addEventListener("online", () => {
