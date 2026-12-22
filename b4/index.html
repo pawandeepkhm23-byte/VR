@@ -164,6 +164,9 @@ You know nothing else about them. </p>
 </div>
 
 <script>
+  window.onerror = function (message, source, line) {
+  alert(message + " (line " + line + ")");
+};
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzKros2jLS0Wzq2U1VXeiwTJck2M5LfpCY1ZlSr_P0UHOegt66nIavJBxeIPSasyKuz/exec";
 let currentActivePage = "consentPage";
 
