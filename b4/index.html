@@ -228,7 +228,7 @@ function responseQuestions(prefix, noun, firstQ) {
   h += likert(prefix+"_Q2", "How familiar were you with the experience?", 7, "Not at all", "Very familiar");
   h += likert(prefix+"_Q3", "To what extent the virtual experience was about an experiential purchase (a purchase that is made with the intention to gain a life experience)?", 7, "Not at all", "Very much");
   h += likert(prefix+"_Q4", "To what extent the virtual experience was about a material purchase (one involving an intention to gain a material possession)?", 7, "Not at all", "Very much");
-  const stems = ["makes my life better.","makes my life satisfying.","makes my life happier.","makes my life more optimistic.",
+  const stems = ["makes me better.","makes my life satisfying.","makes me happier.","makes me more optimistic.",
                  "makes me feel better.","makes me more confident.","makes me more positive about myself.","brings me closer to my ideal self."];
   stems.forEach((s,i) => {
     h += likert(prefix+"_Q"+(i+5), `The virtual ${noun} experience ${s}`, 7, "Strongly disagree", "Strongly agree");
@@ -240,7 +240,7 @@ function renderQuestions() {
   document.getElementById("mvsContainer").innerHTML =
     MVS_TEXTS.map((t,i) => likert("MVS_"+(i+1), t, 5, "Strongly disagree", "Strongly agree")).join("");
   document.getElementById("e1Container").innerHTML =
-    responseQuestions("E1", "tourism", "In the past two months have you physically visited the place you just explored?");
+    responseQuestions("E1", "tourism", "In the past two months have you physically visited a place similar to the one you just explored?");
   document.getElementById("e2Container").innerHTML =
     responseQuestions("E2", "product", "In the past two months have you purchased the product you just explored?");
   document.getElementById("s1Container").innerHTML = slider11(
