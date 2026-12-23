@@ -117,18 +117,18 @@ button{margin-top:25px;margin-right:10px;padding:12px 25px;font-size:16px;cursor
 
 <!-- EXPERIENCE 2: VR SUNGLASSES -->
 <div id="experience2Page" class="page">
-  <h1>Virtual Experience: Sunglasses</h1>
+  <h1>Virtual Experience: Smartwatch</h1>
   <h2>Instructions</h2>
-  <p>This experience involves trying on sunglasses virtually. Click on <strong>Men's virtual try-on</strong> or <strong>Women's virtual try-on</strong> to open the experience in a new tab. After exploring, return to this tab to continue the study.</p>
+  <p>This experience involves trying on a smartwatch virtually. Click on <strong>Men's virtual try-on</strong> or <strong>Women's virtual try-on</strong> to open the experience in a new tab. After exploring, return to this tab to continue the study.</p>
   <div class="consent-box"><p><strong>Do not close this study tab.</strong></p></div>
   <button type="button" onclick="startExperience2('male')">Men's virtual try-on</button>
   <button type="button" onclick="startExperience2('female')">Women's virtual try-on</button>
-  <p id="exp2Message" style="display:none;margin-top:20px;">After exploring the virtual sunglasses, return to this tab and click "I have completed the virtual sunglasses experience".</p>
-  <button type="button" id="exp2Done" onclick="nextPage('experience2Page')" style="display:none;">I have completed the virtual sunglasses experience</button>
+  <p id="exp2Message" style="display:none;margin-top:20px;">After exploring the virtual smartwatch, return to this tab and click "I have completed the virtual smartwatch experience".</p>
+  <button type="button" id="exp2Done" onclick="nextPage('experience2Page')" style="display:none;">I have completed the virtual smartwatch experience</button>
 </div>
 
 <div id="experience2ResponsePage" class="page">
-  <h1>Your Sunglasses Experience</h1>
+  <h1>Your Smartwatch Experience</h1>
   <div id="e2Container"></div>
   <p class="error" id="experience2Error">Please answer all questions.</p>
   <button type="button" class="nextBtn" data-page="experience2ResponsePage" onclick="saveResponses('experience2ResponsePage','e2Container','experience2Error')">Continue</button>
@@ -150,7 +150,7 @@ button{margin-top:25px;margin-right:10px;padding:12px 25px;font-size:16px;cursor
     <p>The other person starts a conversation, most likely to get to know you better. You can tell they want to become friends with you. You feel the same way, so you really want to talk about something that will bring you closer together.</p>
   </div>
   <div class="question">
-    <p><strong>Which of your three (virtual destination experience / virtual sunglasses experience / your recalled product purchase) would you be most likely to talk about?</strong></p>
+    <p><strong>Which of your three (virtual destination experience / virtual smartwatch experience / your recalled product purchase) would you be most likely to talk about?</strong></p>
     <div id="scenarioChoice"></div>
   </div>
   <div class="question">
@@ -173,8 +173,8 @@ button{margin-top:25px;margin-right:10px;padding:12px 25px;font-size:16px;cursor
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxUGvd2vpmBeU12i2VPnp-mwZE7ZusrHFYTHx5-PkR4oLB7nRmJLj-0R7O9gBUcPnYEnA/exec";
 const LINKS = {
   destination: "https://www.google.com",   // TODO: replace with VR destination link
-  sunglassesMale: "https://www.titan.co.in/shop/men-smart-watches?lang=en_IN",
-  sunglassesFemale: "https://www.titan.co.in/shop/women-smart-watches?lang=en_IN"
+  smartwatchesMale: "https://www.titan.co.in/shop/men-smart-watches?lang=en_IN",
+  smartwatchesFemale: "https://www.titan.co.in/shop/women-smart-watches?lang=en_IN"
 };
 const STORE_KEY = "vr_study_data4";
 
@@ -256,15 +256,15 @@ function experienceQuestions(prefix, v, wordsText, pastText, familText) {
 }
 
 function renderQuestions() {
-  const v1 = "that virtual destination experience", v2 = "that virtual sunglasses experience", p = "that product";
+  const v1 = "that virtual destination experience", v2 = "that virtual smartwatch experience", p = "that product";
   document.getElementById("e1Container").innerHTML = experienceQuestions("E1", v1,
     "Write a few words about the VR experience.",
     "Have you been to a destination similar to the one you just explored virtually in the past six months?",
     "How familiar are you with the virtual experience?");
   document.getElementById("e2Container").innerHTML = experienceQuestions("E2", v2,
-    "Write a few words about the virtual sunglasses experience.",
-    "Have you purchased sunglasses similar to the one you tried on virtually in the past six months?",
-    "How familiar are you with the virtual sunglasses experience?");
+    "Write a few words about the virtual smartwatch experience.",
+    "Have you purchased a smartwatch similar to the one you tried on virtually in the past six months?",
+    "How familiar are you with the virtual smartwatch experience?");
   document.getElementById("pContainer").innerHTML =
     textbox("P_Name", "Recall a material product you purchased within the last year, worth approximately Rs 5,000, that you bought with the intention of keeping it for yourself.", "Type the product here...") +
     textbox("P_Words", "Write a few words about that product you recalled above.") +
@@ -277,8 +277,8 @@ function renderQuestions() {
 
 /* Scenario choice options follow the order the participant experienced them */
 function renderScenarioChoice() {
-  const labels = { Destination:"The virtual destination experience", Sunglasses:"The virtual sunglasses experience", Product:"The product purchase I recalled" };
-  const order = participantData.Condition === "B" ? ["Sunglasses","Destination","Product"] : ["Destination","Sunglasses","Product"];
+  const labels = { Destination:"The virtual destination experience", Smartwatch:"The virtual smartwatch experience", Product:"The product purchase I recalled" };
+  const order = participantData.Condition === "B" ? ["Smartwatch","Destination","Product"] : ["Destination","Smartwatch","Product"];
   document.getElementById("scenarioChoice").innerHTML = order.map(k =>
     `<div class="radio-option"><label style="margin:0"><input type="radio" name="Scenario_Choice" value="${k}"> ${labels[k]}</label></div>`).join("");
 }
@@ -387,7 +387,7 @@ function startExperience1() {
   document.getElementById("exp1Done").style.display = "inline-block";
 }
 function startExperience2(g) {
-  window.open(g === "male" ? LINKS.sunglassesMale : LINKS.sunglassesFemale, "_blank");
+  window.open(g === "male" ? LINKS.smartwatchesMale : LINKS.smartwatchesFemale, "_blank");
   document.getElementById("exp2Message").style.display = "block";
   document.getElementById("exp2Done").style.display = "inline-block";
 }
